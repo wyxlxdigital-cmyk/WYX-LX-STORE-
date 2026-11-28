@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070817">
+  <title>WYX LX STORE — Future Galaxy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="orb orb-one" aria-hidden="true"></div>
+  <div class="orb orb-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">W</span> WYX <b>LX</b> STORE</a>
+    <nav><a href="#home">Accueil</a><a href="#shop">Boutique</a><a href="#about">À propos</a></nav>
+    <button class="cart" id="cartButton" aria-label="Voir le panier">PANIER <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> NOUVELLE DIMENSION DU SHOPPING</p>
+        <h1>LE FUTUR<br><span>EST ICI.</span></h1>
+        <p class="intro">Bienvenue dans WYX LX STORE. Découvre une expérience de shopping nouvelle génération.</p>
+        <a class="primary-button" href="#shop">EXPLORER LA BOUTIQUE <span>↗</span></a>
+        <div class="stats"><div><strong>∞</strong><small>POSSIBILITÉS</small></div><div><strong>24/7</strong><small>EN LIGNE</small></div><div><strong>100%</strong><small>FUTURISTE</small></div></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration futuriste">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <div class="core"><span>WYX</span><small>LX STORE</small></div>
+        <div class="float-tag tag-a">NEON SYSTEM <i>● ONLINE</i></div>
+        <div class="float-tag tag-b">FUTURE / 2100</div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">SÉLECTION PERSONNELLE</p><h2>TA <span>BOUTIQUE</span></h2></div><p>Les produits affichés ici sont des exemples.<br>Tu pourras les remplacer par les tiens.</p></div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card"><div class="product-visual visual-blue"><span>01</span><b>✦</b></div><p class="product-type">EMPLACEMENT PRODUIT</p><h3>Ton premier produit</h3><p class="price">Prix à définir</p><button class="add-button" disabled>À CONFIGURER</button></article>
+        <article class="product-card"><div class="product-visual visual-purple"><span>02</span><b>◇</b></div><p class="product-type">EMPLACEMENT PRODUIT</p><h3>Ton deuxième produit</h3><p class="price">Prix à définir</p><button class="add-button" disabled>À CONFIGURER</button></article>
+        <article class="product-card"><div class="product-visual visual-pink"><span>03</span><b>⌁</b></div><p class="product-type">EMPLACEMENT PRODUIT</p><h3>Ton troisième produit</h3><p class="price">Prix à définir</p><button class="add-button" disabled>À CONFIGURER</button></article>
+      </div>
+    </section>
+
+    <section class="about" id="about"><p class="eyebrow">WYX LX STORE / 2100</p><h2>TON UNIVERS.<br><span>TES RÈGLES.</span></h2><p>Une boutique conçue pour présenter ce que tu souhaites vendre.</p></section>
+  </main>
+  <footer><span>© 2026 WYX LX STORE</span><span>POWERED BY YOUR VISION</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
