@@ -1,9 +1,8 @@
 
 // WYX LX STORE — Connexion Supabase
 
-const SUPABASE_URL = "COLLE_ICI_TON_URL_SUPABASE";
-const SUPABASE_KEY = "COLLE_ICI_TA_CLE_PUBLISHABLE";
-
+const SUPABASE_URL = "const SUPABASE_URL = "TON_URL_SUPABASE";
+const SUPABASE_KEY = "TA_CLE_PUBLISHABLE";
 const productGrid = document.getElementById("productGrid");
 const cartButton = document.getElementById("cartButton");
 const toast = document.getElementById("toast");
