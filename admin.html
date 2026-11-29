@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WYX LX STORE | ADMIN 2100</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  color: white;
+  background: #070817;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  border-bottom: 1px solid #754aff;
+  text-shadow: 0 0 15px #00c8ff;
+}
+
+h1 { color: #54dfff; }
+h2 { color: #bd8aff; }
+
+.panel {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 22px;
+  background: #11152c;
+  border: 1px solid #754aff;
+  border-radius: 18px;
+  box-shadow: 0 0 22px #5425a955;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #554baf;
+  border-radius: 9px;
+  background: #080b20;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 13px 18px;
+  margin: 5px 2px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  background: linear-gradient(90deg,#087dff,#8b36ff);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete { background: #d42b65; }
+#dashboard { display: none; }
+
+.product {
+  padding: 15px;
+  margin: 15px 0;
+  border: 1px solid #5146a8;
+  border-radius: 12px;
+}
+
+.product img {
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+#message, #loginMessage {
+  color: #55dfff;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>WYX LX STORE</h1>
+  <p>ADMIN CONTROL CENTER / 2100</p>
+</header>
+
+<section class="panel" id="login">
+  <h2>CONNEXION ADMIN</h2>
+
+  <input id="email" type="email"
+    placeholder="Adresse e-mail" required>
+
+  <input id="password" type="password"
+    placeholder="Mot de passe" required>
+
+  <button id="loginBtn">SE CONNECTER</button>
+  <p id="loginMessage"></p>
+</section>
+
+<main class="panel" id="dashboard">
+
+  <h2>TABLEAU DE BORD</h2>
+  <button id="logoutBtn">DÉCONNEXION</button>
+
+  <h2>GESTION DES PRODUITS</h2>
+
+  <form id="productForm">
+
+    <input id="name"
+      placeholder="Nom du produit" required>
+
+    <textarea id="description"
+      placeholder="Description du produit"></textarea>
+
+    <input id="price" type="number"
+      min="0" step="0.01"
+      placeholder="Prix du produit" required>
+
+    <input id="category"
+      placeholder="Catégorie">
+
+    <input id="image_url" type="url"
+      placeholder="Lien de la photo">
+
+    <button type="submit" id="saveBtn">
+      AJOUTER LE PRODUIT
+    </button>
+
+    <button type="button" id="cancelBtn"
+      style="display:none">
+      ANNULER
+    </button>
+
+  </form>
+
+  <p id="message"></p>
+
+  <h2>MES PRODUITS</h2>
+  <div id="products"></div>
+
+</main>
+
+<script type="module">
+
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+// REMPLACE CES DEUX VALEURS
+const SUPABASE_URL = "https://soufkkqduftaqgmbhlau.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_u2r4YcY3FWpX4ce0-x-8xw_wERA4ySI";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let editingId = null;
+
+async function loadProducts() {
+  $("products").textContent = "Chargement...";
+
+  const { data, error } = await supabase
+    .from("product")
+    .select("*");
+
+  if (error) {
+    $("products").textContent = error.message;
+    return;
+  }
+
+  $("products").replaceChildren();
+
+  if (!data.length) {
+    $("products").textContent =
+      "Aucun produit enregistré.";
+    return;
+  }
+
+  data.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product";
+
+    if (product.image_url) {
+      const img = document.createElement("img");
+      img.src = product.image_url;
+      img.alt = product.name || "Produit";
+      card.appendChild(img);
+    }
+
+    const name = document.createElement("h3");
+    name.textContent = product.name || "";
+
+    const price = document.createElement("p");
+    price.textContent = "Prix : " + product.price;
+
+    const edit = document.createElement("button");
+    edit.textContent = "MODIFIER";
+    edit.onclick = () => editProduct(product);
+
+    const remove = document.createElement("button");
+    remove.textContent = "SUPPRIMER";
+    remove.className = "delete";
+    remove.onclick = () => deleteProduct(product.id);
+
+    card.append(name, price, edit, remove);
+    $("products").appendChild(card);
+  });
+}
+
+function editProduct(product) {
+  editingId = product.id;
+
+  $("name").value = product.name || "";
+  $("description").value = product.description || "";
+  $("price").value = product.price ?? "";
+  $("category").value = product.category || "";
+  $("image_url").value = product.image_url || "";
+
+  $("saveBtn").textContent = "ENREGISTRER";
+  $("cancelBtn").style.display = "inline-block";
+
+  window.scrollTo(0, 0);
+}
+
+$("cancelBtn").onclick = () => {
+  editingId = null;
+  $("productForm").reset();
+  $("saveBtn").textContent = "AJOUTER LE PRODUIT";
+  $("cancelBtn").style.display = "none";
+};
+
+$("productForm").onsubmit = async event => {
+  event.preventDefault();
+
+  $("message").textContent = "Enregistrement...";
+
+  const product = {
+    name: $("name").value.trim(),
+    description: $("description").value.trim(),
+    price: Number($("price").value),
+    category: $("category").value.trim(),
+    image_url: $("image_url").value.trim()
+  };
+
+  const result = editingId
+    ? await supabase.from("product")
+        .update(product).eq("id", editingId)
+    : await supabase.from("product")
+        .insert(product);
+
+  if (result.error) {
+    $("message").textContent = result.error.message;
+    return;
+  }
+
+  $("message").textContent = "Produit enregistré !";
+
+  editingId = null;
+  $("productForm").reset();
+  $("saveBtn").textContent = "AJOUTER LE PRODUIT";
+  $("cancelBtn").style.display = "none";
+
+  await loadProducts();
+};
+
+async function deleteProduct(id) {
+  if (!confirm("Supprimer ce produit ?")) return;
+
+  const { error } = await supabase
+    .from("product")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    $("message").textContent = error.message;
+    return;
+  }
+
+  $("message").textContent = "Produit supprimé !";
+  await loadProducts();
+}
+
+$("loginBtn").onclick = async () => {
+  $("loginMessage").textContent = "Connexion...";
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  if (error) {
+    $("loginMessage").textContent = error.message;
+    return;
+  }
+
+  $("login").style.display = "none";
+  $("dashboard").style.display = "block";
+
+  await loadProducts();
+};
+
+$("logoutBtn").onclick = async () => {
+  await supabase.auth.signOut();
+  $("dashboard").style.display = "none";
+  $("login").style.display = "block";
+};
+
+const { data } = await supabase.auth.getSession();
+
+if (data.session) {
+  $("login").style.display = "none";
+  $("dashboard").style.display = "block";
+  await loadProducts();
+}
+
+</script>
+
+</body>
+                                             </html>
+                                             
