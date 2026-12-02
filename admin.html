@@ -66,5 +66,72 @@
 
     <p id="message">Connexion sécurisée</p>
   </main>
-</body>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://soufkkqduftaqgmbhlau.supabase.co";
+
+// Remplace ce texte par ta clé Publishable déjà utilisée
+// dans ton ancien fichier admin.
+const SUPABASE_KEY = "COLLE_TA_CLE_PUBLISHABLE_ICI";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const message = $("message");
+
+$("login").addEventListener("click", async () => {
+  message.textContent = "Connexion en cours...";
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  message.textContent = error
+    ? "Erreur : " + error.message
+    : "Connexion réussie !";
+});
+
+$("google").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + "/admin.html"
+    }
+  });
+
+  if (error) message.textContent = "Erreur : " + error.message;
+});
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://soufkkqduftaqgmbhlau.supabase.co";
+
+// Remplace ce texte par ta clé Publishable déjà utilisée
+// dans ton ancien fichier admin.
+const SUPABASE_KEY = "sb_publishable_u2r4YcY3FWpX4ce0-x-8xw_wERA4ySI";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const message = $("message");
+
+$("login").addEventListener("click", async () => {
+  message.textContent = "Connexion en cours...";
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  message.textContent = error
+    ? "Erreur : " + error.message
+    : "Connexion réussie !";
+});
+
+$("google").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signInWithOAut</body>
 </html>
