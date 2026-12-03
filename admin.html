@@ -1,1 +1,122 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WYX LX STORE - Administration</title>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #17104b, #050817 70%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.login {
+  width: 90%;
+  max-width: 420px;
+  padding: 35px 24px;
+  text-align: center;
+  background: rgba(15, 20, 55, .85);
+  border: 1px solid #792cff;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #5425ff66;
+}
+
+h1 {
+  color: #66eaff;
+  text-shadow: 0 0 15px #00cfff;
+}
+
+p { color: #c6c8e8; }
+
+#googleButton {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+#message {
+  margin-top: 20px;
+  color: #ffb4b4;
+}
+</style>
+</head>
+
+<body>
+<div class="login">
+  <h1>WYX LX STORE</h1>
+  <h2>Espace administrateur</h2>
+  <p>Connectez-vous avec votre compte Google autorisé.</p>
+
+  <div id="googleButton"></div>
+  <div id="message"></div>
+</div>
+
+<script>
+const GOOGLE_CLIENT_ID =
+"277454259734-6m8v9cjcrn50de0alp1s4vec921c595r.apps.googleusercontent.com";
+
+function showMessage(message) {
+  document.getElementById("message").textContent = message;
+}
+
+function handleGoogleLogin(response) {
+  showMessage("Vérification de votre compte...");
+
+  fetch("/api/auth/google", {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      credential: response.credential
+    })
+  })
+  .then(async result => {
+    const data = await result.json();
+
+    if (!result.ok) {
+      throw new Error(data.message || "Accès refusé.");
+    }
+
+    showMessage("Connexion réussie !");
+    window.location.href = "/dashboard.html";
+  })
+  .catch(error => {
+    showMessage(error.message);
+  });
+}
+
+window.onload = function () {
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleLogin
+  });
+
+  google.accounts.id.renderButton(
+    document.getElementById("googleButton"),
+    {
+      theme: "filled_black",
+      size: "large",
+      text: "continue_with",
+      shape: "pill",
+      width: 280
+    }
+  );
+};
+</script>
+</body>
+</html>
+
