@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WYX LX STORE - Administration</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #070817;
+}
+
+header {
+  padding: 22px;
+  background: #10112b;
+  border-bottom: 1px solid #673cff;
+  box-shadow: 0 0 20px #542cff55;
+}
+
+header h1 {
+  margin: 0;
+  color: #8b5cf6;
+  text-shadow: 0 0 12px #8b5cf6;
+}
+
+header p {
+  color: #aaa;
+}
+
+main {
+  padding: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  color: #55c8ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  padding: 22px;
+  border: 1px solid #673cff;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #151633, #101020);
+  box-shadow: 0 0 15px #542cff33;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #673cff88;
+}
+
+.card h3 {
+  color: #55c8ff;
+}
+
+.card p {
+  color: #bbb;
+}
+
+a.button {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(90deg, #542cff, #087cff);
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>WYX LX STORE</h1>
+  <p>ESPACE ADMINISTRATEUR</p>
+</header>
+
+<main>
+
+<h2>Bienvenue dans ton administration</h2>
+<p>Gère ta boutique depuis ton téléphone.</p>
+
+<div class="grid">
+
+  <section class="card">
+    <h3>📦 Produits</h3>
+    <p>Ajouter, modifier et supprimer les produits.</p>
+    <a class="button" href="#produits">Gérer les produits</a>
+  </section>
+
+  <section class="card">
+    <h3>🛒 Commandes</h3>
+    <p>Consulter et gérer les commandes des clients.</p>
+    <a class="button" href="#commandes">Voir les commandes</a>
+  </section>
+
+  <section class="card">
+    <h3>👥 Administrateurs</h3>
+    <p>Gérer les accès des administrateurs.</p>
+    <a class="button" href="#administrateurs">Gérer les accès</a>
+  </section>
+
+  <section class="card">
+    <h3>⚙️ Paramètres</h3>
+    <p>Configurer les informations de la boutique.</p>
+    <a class="button" href="#parametres">Paramètres</a>
+  </section>
+
+</div>
+
+<section id="produits">
+  <h2>Gestion des produits</h2>
+  <p>Le formulaire d'ajout de produits sera installé dans cette section.</p>
+</section>
+
+<section id="commandes">
+  <h2>Gestion des commandes</h2>
+  <p>La gestion des commandes sera installée ici.</p>
+</section>
+
+<section id="administrateurs">
+  <h2>Gestion des administrateurs</h2>
+  <p>La gestion des accès sera installée ici.</p>
+</section>
+
+<section id="parametres">
+  <h2>Paramètres</h2>
+  <p>Les paramètres de la boutique seront installés ici.</p>
+</section>
+
+</main>
+
+<footer>
+  WYX LX STORE © 2026 — Administration
+</footer>
+
+</body>
+</html>
