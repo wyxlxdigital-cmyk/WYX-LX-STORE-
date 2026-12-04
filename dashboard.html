@@ -156,9 +156,34 @@ footer {
 <footer>
   WYX LX STORE © 2026 — Administration
 </footer>
-
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-console.log("Gestion des produits WYX LX STORE prête");
-</script>
+const SUPABASE_URL = "https://soufkkqduftaqgmbhlau.supabase.co";
+const SUPABASE_KEY = "sb_publishable_u2r4YcY3FWpX4ce0-x-8xw_wERA4ySI";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+                                                                     </script>
+</body>
+<section id="products">
+  <h2>Gestion des produits</h2>
+
+  <form id="productForm">
+    <input id="name" type="text" placeholder="Nom du produit" required>
+
+    <textarea id="description" placeholder="Description"></textarea>
+
+    <input id="price" type="number" placeholder="Prix" required>
+
+    <input id="category" type="text" placeholder="Catégorie">
+
+    <input id="image_url" type="url" placeholder="Lien de la photo">
+
+    <button type="submit">Ajouter le produit</button>
+  </form>
+
+  <div id="productList">Chargement des produits...</div>
+</section>
 </html>
